@@ -1,0 +1,63 @@
+-- ============================================================
+-- Global Superstore | Power BI DAX measures (Task 3: Dashboard Design)
+-- Table names used: 'Global Superstore' (fact table) and DateTable
+-- ============================================================
+
+-- 1) DATE TABLE (Modeling > New table). Then: Mark as date table, relate DateTable[Date] -> 'Global Superstore'[Order Date]
+DateTable =
+ADDCOLUMNS(
+    CALENDAR(DATE(2011,1,1), DATE(2014,12,31)),
+    "Year", YEAR([Date]),
+    "Quarter", "Q" & QUARTER([Date]),
+    "MonthNo", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "YearMonth", FORMAT([Date], "YYYY-MM")
+)
+-- Tip: select Month column > Column tools > Sort by column > MonthNo
+
+-- 2) CORE KPIs
+Total Sales   = SUM('Global Superstore'[Sales])
+Total Profit  = SUM('Global Superstore'[Profit])
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+Total Quantity = SUM('Global Superstore'[Quantity])
+Total Orders  = DISTINCTCOUNT('Global Superstore'[Order ID])
+Total Customers = DISTINCTCOUNT('Global Superstore'[Customer ID])
+Avg Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+Avg Discount % = AVERAGE('Global Superstore'[Discount])
+Total Shipping Cost = SUM('Global Superstore'[Shipping Cost])
+
+-- 3) TIME INTELLIGENCE / GROWTH
+Sales LY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(DateTable[Date]))
+Profit LY = CALCULATE([Total Profit], SAMEPERIODLASTYEAR(DateTable[Date]))
+Sales Growth % = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+Profit Growth % = DIVIDE([Total Profit] - [Profit LY], [Profit LY])
+Sales YTD = TOTALYTD([Total Sales], DateTable[Date])
+Profit YTD = TOTALYTD([Total Profit], DateTable[Date])
+Sales MoM % =
+VAR PrevMonth = CALCULATE([Total Sales], DATEADD(DateTable[Date], -1, MONTH))
+RETURN DIVIDE([Total Sales] - PrevMonth, PrevMonth)
+Sales 3M Moving Avg =
+AVERAGEX(DATESINPERIOD(DateTable[Date], MAX(DateTable[Date]), -3, MONTH), [Total Sales])
+
+-- 4) ANALYSIS HELPERS
+Loss Making Sales = CALCULATE([Total Sales], FILTER('Global Superstore', 'Global Superstore'[Profit] < 0))
+Loss Making Orders % =
+DIVIDE(
+    CALCULATE(COUNTROWS('Global Superstore'), 'Global Superstore'[Profit] < 0),
+    COUNTROWS('Global Superstore')
+)
+Sales Rank Subcategory = RANKX(ALL('Global Superstore'[Sub-Category]), [Total Sales], , DESC)
+Profit Color = IF([Total Profit] >= 0, "#14A38B", "#D64545")   -- use in Format > Conditional formatting > Field value
+Growth Arrow = IF([Sales Growth %] >= 0, "▲ ", "▼ ") & FORMAT([Sales Growth %], "0.0%")
+Growth Label = "YoY vs previous year"
+
+-- ============================================================
+-- FIX: Sales Growth % card showed 51.5% when no Year was selected.
+-- Use this measure for the KPI CARD (keeps the old [Sales Growth %] for the monthly YoY line chart).
+-- With no Year selected it shows the latest year (2014 vs 2013 = 26.3%); with one year selected it shows that year.
+-- ============================================================
+Sales Growth % (KPI) =
+VAR Yr   = SELECTEDVALUE(DateTable[Year], MAX(DateTable[Year]))
+VAR Cur  = CALCULATE([Total Sales], DateTable[Year] = Yr)
+VAR Prev = CALCULATE([Total Sales], DateTable[Year] = Yr - 1)
+RETURN DIVIDE(Cur - Prev, Prev)

@@ -1,0 +1,25 @@
+{
+  "name": "Global Superstore Theme",
+  "dataColors": ["#1F3A5F", "#14A38B", "#F28C28", "#7A4FA3", "#2E86C1", "#5B6770", "#D64545", "#A9B7C6"],
+  "background": "#FFFFFF",
+  "foreground": "#1F3A5F",
+  "tableAccent": "#14A38B",
+  "good": "#14A38B",
+  "neutral": "#F28C28",
+  "bad": "#D64545",
+  "maximum": "#1F3A5F",
+  "center": "#F28C28",
+  "minimum": "#EEF3F8",
+  "textClasses": {
+    "title":   { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1F3A5F" },
+    "label":   { "fontFace": "Segoe UI", "fontSize": 10, "color": "#5B6770" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1F3A5F" },
+    "header":  { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1F3A5F" }
+  },
+  "visualStyles": {
+    "*": { "*": {
+      "title": [ { "show": true, "fontColor": { "solid": { "color": "#1F3A5F" } }, "fontSize": 12 } ],
+      "border": [ { "show": true, "color": { "solid": { "color": "#C9D3DD" } }, "radius": 6 } ]
+    } }
+  }
+}
