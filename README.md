@@ -62,3 +62,21 @@ Totals in the dashboard were checked against pandas (sales, profit, margin, year
 
 ## Note
 Currency is USD as in the source data. Growth for 2011 is blank because 2010 is not in the dataset.
+
+Overview
+
+<img width="1259" height="704" alt="image" src="https://github.com/user-attachments/assets/6d69d0f3-8759-4b29-83cf-2f84e8ed0cdd" />
+
+
+
+Timeanalysis
+
+<img width="1262" height="702" alt="image" src="https://github.com/user-attachments/assets/d7c09aa0-9286-4a04-83bb-00e844ce398a" />
+
+Product Category
+
+<img width="1267" height="713" alt="image" src="https://github.com/user-attachments/assets/a407a5ae-6a61-4624-9fce-6a58cab7217b" />
+
+Region
+
+<img width="1275" height="716" alt="image" src="https://github.com/user-attachments/assets/30f42771-4db2-42d5-91fe-c4365e1f4595" />
